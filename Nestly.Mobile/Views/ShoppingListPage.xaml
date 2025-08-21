@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Nestly.Mobile.Views.ShoppingListPage"
+             Title="{Binding Title}">
+    <Grid RowDefinitions="Auto,*" Padding="12">
+        <Button Text="Refresh" Grid.Row="0" Command="{Binding LoadCommand}" />
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Entries}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="8" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                        <Label Text="{Binding ItemName}" FontAttributes="Bold" Grid.Row="0" Grid.Column="0" />
+                        <Label Text="{Binding AddedOn}" Grid.Row="1" Grid.Column="0" />
+                        <Button Text="Delete" Grid.RowSpan="2" Grid.Column="1"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                CommandParameter="{Binding .}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

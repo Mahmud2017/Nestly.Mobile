@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Nestly.Mobile.Views.ItemFormPage"
+             Title="{Binding Title}">
+    <ScrollView>
+        <VerticalStackLayout Spacing="12" Padding="16">
+            <Entry Placeholder="Name" Text="{Binding Name}" />
+
+            <Picker Title="Type" SelectedItem="{Binding Type}">
+                <Picker.Items>
+                    <x:String>Inventory</x:String>
+                    <x:String>Stored</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- Inventory fields -->
+            <Entry Placeholder="Quantity" Keyboard="Numeric" Text="{Binding QuantityText}" IsVisible="{Binding IsInventory}" />
+            <Entry Placeholder="Min Quantity" Keyboard="Numeric" Text="{Binding MinQuantityText}" IsVisible="{Binding IsInventory}" />
+
+            <!-- Stored field -->
+            <Entry Placeholder="Location" Text="{Binding Location}" IsVisible="{Binding IsStored}" />
+
+            <Button Text="Save" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

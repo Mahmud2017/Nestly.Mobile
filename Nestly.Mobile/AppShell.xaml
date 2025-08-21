@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Nestly.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Nestly.Mobile"
+    xmlns:views="clr-namespace:Nestly.Mobile.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="Nestly">
+
+    <TabBar>
+        <ShellContent Route="Items"
+                      Title="Items"
+                      ContentTemplate="{DataTemplate views:ItemsPage}" />
+        <ShellContent Route="Shopping"
+                      Title="Shopping List"
+                      ContentTemplate="{DataTemplate views:ShoppingListPage}" />
+    </TabBar>
+
+    <!-- Standalone route -->
+    <ShellContent Route="Login"
+                  ContentTemplate="{DataTemplate views:LoginPage}" />
+
+</Shell>
